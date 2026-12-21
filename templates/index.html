@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Secret Santa — Тайный Санта{% endblock %}
+{% block content %}
+<section class="hero text-center mx-auto">
+  <div class="snowflake">❄</div>
+  <div class="display-1 mb-3">🎁</div>
+  <p class="eyebrow">РОЖДЕСТВЕНСКАЯ ТРАДИЦИЯ</p>
+  <h1 class="display-4 fw-bold">Тайный Санта</h1>
+  <p class="lead text-secondary mt-3">Пять друзей, пять подарков и одна большая тайна.</p>
+  <a class="btn btn-santa btn-lg mt-4 px-5" href="{{ url_for('create_game') }}">Создать игру</a>
+  <div class="mt-5 d-flex justify-content-center gap-4 small text-secondary">
+    <span>✦ Просто</span><span>✦ Анонимно</span><span>✦ Бесплатно</span>
+  </div>
+</section>
+{% endblock %}
