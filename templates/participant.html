@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Твой секрет — Secret Santa{% endblock %}
+{% block content %}
+<section class="reveal-card text-center mx-auto">
+  <div class="display-2">🎅</div>
+  <p class="eyebrow mt-3">ТВОЯ СЕКРЕТНАЯ МИССИЯ</p>
+  <h1 class="fw-bold">Привет, {{ participant.name }}!</h1>
+  <p class="lead text-secondary">В игре «{{ game.title }}» ты готовишь подарок для...</p>
+  <div class="recipient my-4">
+    <div class="display-3">🎁</div>
+    <h2 class="display-5 fw-bold">{{ recipient.name }}</h2>
+  </div>
+  {% if game.budget %}<p>💰 Бюджет: <strong>{{ game.budget }}</strong></p>{% endif %}
+  {% if game.event_date %}<p>📅 Вручение: <strong>{{ game.event_date.strftime('%d.%m.%Y') }}</strong></p>{% endif %}
+  {% if recipient.wish %}<div class="wish-box mt-4"><strong>Пожелания получателя</strong><p class="mb-0 mt-2">{{ recipient.wish }}</p></div>{% endif %}
+  <p class="text-secondary small mt-4">🤫 Тсс... сохрани секрет до праздника!</p>
+</section>
+{% endblock %}
