@@ -1,0 +1,20 @@
+:root { --pine:#173f35; --pine-dark:#103128; --red:#b8323b; --cream:#fbf7ef; --gold:#d8b66a; }
+body { min-height:100vh; background:radial-gradient(circle at 15% 15%,#fff 0,#fbf7ef 48%,#f1e8d8 100%); color:#26332e; }
+.navbar { background:var(--pine); box-shadow:0 3px 18px #173f3525; }
+.navbar-brand { letter-spacing:.3px; }
+.hero { max-width:720px; padding:7vh 18px 9vh; }
+.hero h1 { color:var(--pine); letter-spacing:-1.8px; }
+.eyebrow { color:var(--red); font-size:.72rem; font-weight:800; letter-spacing:2.5px; }
+.snowflake { color:#b8c9bf; font-size:2rem; }
+.btn-santa { background:var(--red); color:white; border:0; border-radius:14px; font-weight:700; box-shadow:0 8px 20px #b8323b30; }
+.btn-santa:hover { background:#982932; color:white; transform:translateY(-1px); }
+.form-card,.reveal-card { max-width:700px; background:#ffffffd9; border:1px solid #e9e1d3; border-radius:24px; padding:clamp(22px,5vw,42px); box-shadow:0 18px 55px #26332e0c; }
+.form-control { border-color:#e3ded4; border-radius:12px; padding:12px 14px; background:#fffefa; }
+.form-control:focus { border-color:#7eaa94; box-shadow:0 0 0 .2rem #7eaa9425; }
+.form-label { font-weight:700; }
+.link-row { background:#f8f5ee; border-radius:12px; padding:12px; }
+.list-group-item { border-color:#eee7db; }
+.recipient { background:linear-gradient(135deg,#f8eee0,#fff9ef); border:1px solid #eadcc5; border-radius:20px; padding:28px 16px; color:var(--pine); }
+.wish-box { background:#f3f6f1; border-radius:16px; padding:18px; text-align:left; }
+footer { color:#77827b!important; }
+@media(max-width:576px){ .hero{padding-top:5vh;} .display-4{font-size:2.5rem;} }
