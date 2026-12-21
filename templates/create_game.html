@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Создать игру — Secret Santa{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+  <a href="/" class="text-decoration-none small text-secondary">← На главную</a>
+  <h1 class="fw-bold mt-3">Создаём волшебство ✨</h1>
+  <p class="text-secondary">Заполни данные игры и добавь участников.</p>
+  <form method="post">
+    <label class="form-label mt-3">Название игры</label>
+    <input class="form-control" name="title" placeholder="Например, Secret Santa 2026" required maxlength="120">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label mt-3">Бюджет подарка</label>
+        <input class="form-control" name="budget" placeholder="Например, до 1000 грн">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label mt-3">Дата вручения</label>
+        <input class="form-control" type="date" name="event_date">
+      </div>
+    </div>
+    <label class="form-label mt-4">Участники <span class="text-secondary">(каждое имя с новой строки)</span></label>
+    <textarea class="form-control" name="participants" rows="6" placeholder="Аня | Люблю книги и кофе&#10;Дима | Настольные игры&#10;Оля&#10;Максим&#10;Саша" required></textarea>
+    <div class="form-text">Минимум 3 человека. Имена должны отличаться. Необязательно: добавь пожелание после символа |.</div>
+    <label class="form-label mt-4">Обязательные пары <span class="text-secondary">(необязательно)</span></label>
+    <textarea class="form-control" name="fixed_assignments" rows="3" placeholder="Алексей > Валентин"></textarea>
+    <div class="form-text">Формат: «Кто дарит > Кому обязан дарить». Каждая пара с новой строки.</div>
+    <label class="form-label mt-4">Запрещённые пары <span class="text-secondary">(необязательно)</span></label>
+    <textarea class="form-control" name="exclusions" rows="4" placeholder="Карина > Валентин&#10;Лена > Алексей"></textarea>
+    <div class="form-text">Формат: «Кто дарит > Кому нельзя дарить». Каждая пара с новой строки.</div>
+    <button class="btn btn-santa btn-lg w-100 mt-4">Создать игру 🎅</button>
+  </form>
+</div>
+{% endblock %}
