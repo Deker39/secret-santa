@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} — управление{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+  <p class="eyebrow">ПАНЕЛЬ ОРГАНИЗАТОРА</p>
+  <h1 class="fw-bold">{{ game.title }}</h1>
+  <p class="text-secondary">Участников: {{ game.participants|length }} · Бюджет: {{ game.budget or 'не указан' }}</p>
+  {% if game.event_date %}<p>🎄 Дата вручения: {{ game.event_date.strftime('%d.%m.%Y') }}</p>{% endif %}
+  <div class="alert alert-info">Важно: эта страница не показывает, кто кому выпал. Сохрани секретную ссылку организатора — она даёт доступ к управлению игрой.</div>
+  {% if created and admin_url %}
+    <div class="link-row mb-3">
+      <strong>Секретная ссылка организатора — сохрани её!</strong>
+      <div class="input-group mt-1">
+        <input class="form-control" readonly value="{{ admin_url }}" id="admin-link">
+        <button class="btn btn-outline-secondary" type="button" onclick="copyField('admin-link')">Копировать</button>
+      </div>
+    </div>
+  {% endif %}
+  {% if created and links %}
+    <h5 class="mt-4">Личные ссылки участников</h5>
+    <p class="small text-secondary">Скопируй и отправь каждому его ссылку. Не публикуй общий список.</p>
+    {% for name, token in links %}
+      <div class="link-row mb-2">
+        <strong>{{ name }}</strong>
+        <div class="input-group mt-1">
+          <input class="form-control" readonly value="{{ request.url_root }}s/{{ token }}" id="link-{{ loop.index }}">
+          <button class="btn btn-outline-secondary" type="button" onclick="copyField('link-{{ loop.index }}')">Копировать</button>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+  <h5 class="mt-4">Участники</h5>
+  <ul class="list-group list-group-flush mb-4">
+    {% for p in game.participants %}<li class="list-group-item bg-transparent">{{ p.name }}</li>{% endfor %}
+  </ul>
+  {% if game.is_drawn %}
+    <div class="alert alert-success">Жеребьёвка проведена. Теперь каждый участник может открыть свою ссылку.</div>
+  {% else %}
+    <form method="post" onsubmit="return confirm('Провести жеребьёвку? После этого изменить состав участников будет нельзя.');">
+      <button class="btn btn-santa btn-lg w-100">Провести жеребьёвку 🎲</button>
+    </form>
+  {% endif %}
+  <p class="small text-secondary mt-3">Сохрани адрес этой страницы: это единственный доступ к управлению игрой.</p>
+</div>
+{% endblock %}
